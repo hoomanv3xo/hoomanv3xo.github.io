@@ -44,7 +44,7 @@ body::before {
     width: 220px;
     padding: 20px;
     border-right: 2px solid #ce2b37;
-    background-image: url("starx.gif");
+    background-image: url("stars.gif");
     background-color: #050505;
 }
  
