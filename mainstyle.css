@@ -92,7 +92,7 @@ body::before {
 #content {
     flex: 1;
     padding: 25px;
-    background-image: url("starx.gif");
+    background-image: url("stars.gif");
     background-color: #0a0a0a;
 }
  
