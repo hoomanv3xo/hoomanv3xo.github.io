@@ -50,7 +50,7 @@ body::before {
     width: 220px;
     padding: 20px;
     border-right: 2px solid #ce2b37;
-    background-image: url("starx.gif");
+    background-image: url("stars.gif");
     background-color: #050505;
 }
 
@@ -98,7 +98,7 @@ body::before {
 #content {
     flex: 1;
     padding: 25px;
-    background-image: url("starx.gif");
+    background-image: url("stars.gif");
     background-color: #0a0a0a;
 }
 
@@ -138,7 +138,7 @@ h1 {
 .project-card {
     display: flex;
     flex-direction: column;
-    background-image: url("starx.gif");
+    background-image: url("stars.gif");
     border: 2px solid #ffffff;
     border-radius: 10px;
     padding: 15px;
