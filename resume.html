@@ -1,37 +1,77 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Hooman's Page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | Hooman</title>
     <link rel="stylesheet" href="mainstyle.css">
-</head>
+    <style>
+        .resume-document {
+            display: block;
+            width: 100%;
+            height: min(80vh, 900px);
+            min-height: 520px;
+            margin: 0 0 28px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            background: #fff;
+        }
 
+        .resume-section {
+            margin-bottom: 34px;
+        }
+
+        .resume-section h2 {
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .resume-document {
+                height: 70vh;
+                min-height: 420px;
+            }
+        }
+    </style>
+</head>
 <body>
 <div id="wrapper">
-
-    <div id="leftcolumn">
+    <nav id="leftcolumn" aria-label="Main navigation">
         <h3>Links</h3>
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="resume.html">Resume</a>
-        <a href="etc.html">Etc</a>
-    </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.html">Resume</a>
+            <a href="etc.html">Etc</a>
+        </div>
+    </nav>
 
-    <div id="content">
+    <main id="content">
         <h1>Resume</h1>
-<object data="Hooman Vahdat Software Engineer.pdf" type="application/pdf" width="100%" height="600px">
-    <p>Your browser does not support PDFs. <a href="Hooman.Vahdat.Software.Developer.pdf">Download Software Engineer Resume</a>.</p>
-</object>
-<object data="Hooman Vahdat Data Analyst.pdf" type="application/pdf" width="100%" height="600px">
-    <p>Your browser does not support PDFs. <a href="Hooman.Vahdat.Data.Analyst.pdf">Download Data Analyst Resume</a>.</p>
-</object>        
-        <p>
-            
-        </p>
-    </div>
 
+        <section class="resume-section">
+            <h2>Software Engineer Resume</h2>
+            <object class="resume-document"
+                    data="Hooman Vahdat Software Engineer.pdf"
+                    type="application/pdf"
+                    aria-label="Software Engineer Resume">
+                <p>Your browser does not support embedded PDFs.
+                    <a href="Hooman Vahdat Software Engineer.pdf">Download Software Engineer Resume</a>.
+                </p>
+            </object>
+        </section>
+
+        <section class="resume-section">
+            <h2>Data Analyst Resume</h2>
+            <object class="resume-document"
+                    data="Hooman Vahdat Data Analyst.pdf"
+                    type="application/pdf"
+                    aria-label="Data Analyst Resume">
+                <p>Your browser does not support embedded PDFs.
+                    <a href="Hooman Vahdat Data Analyst.pdf">Download Data Analyst Resume</a>.
+                </p>
+            </object>
+        </section>
+    </main>
 </div>
-
-
-
 </body>
 </html>
