@@ -202,8 +202,8 @@ h1 {
         0 0 20px rgba(206, 43, 55, 0.6);
 }
 
-/* Content links: tricolor neon hover */
-#content > p a {
+/* Content links (paragraphs and lists): green neon hover */
+#content > :is(p, ul) a {
     display: inline-block;
     color: #00aa44;
     text-decoration: none;
@@ -211,44 +211,44 @@ h1 {
     transition: 0.3s;
 }
 
-#content > p a:hover {
+#content > :is(p, ul) a:hover {
     color: #fff;
     text-shadow:
         0 0 5px #00cc55,
         0 0 10px #00cc55,
-        0 0 20px #ce2b37,
-        0 0 30px #ce2b37;
+        0 0 20px #00aa44,
+        0 0 30px #00aa44;
     transform: translateX(8px);
 }
 
-/* Underline that grows in and flows green -> white -> red */
-#content > p a::after {
+/* Underline that grows in on hover, flowing through shades of green */
+#content > :is(p, ul) a::after {
     content: "";
     position: absolute;
     left: 0;
     bottom: -3px;
     width: 0;
     height: 2px;
-    background: linear-gradient(90deg, #00aa44, #ffffff, #ce2b37, #00aa44);
+    background: linear-gradient(90deg, #00aa44, #66ffaa, #00aa44);
     background-size: 300%;
     transition: width 0.3s;
 }
 
-#content > p a:hover::after {
+#content > :is(p, ul) a:hover::after {
     width: 100%;
     animation: borderFlow 3s linear infinite;
 }
 
-/* Icon links: green + red glow */
-#content > p a img {
+/* Icon links: green glow */
+#content > :is(p, ul) a img {
     transition: 0.3s;
 }
 
-#content > p a:hover img {
-    filter: drop-shadow(0 0 5px #00cc55) drop-shadow(0 0 10px #ce2b37);
+#content > :is(p, ul) a:hover img {
+    filter: drop-shadow(0 0 5px #00cc55) drop-shadow(0 0 10px #00aa44);
 }
 
-#content > p a:has(img)::after {
+#content > :is(p, ul) a:has(img)::after {
     display: none;
 }
 
@@ -312,4 +312,5 @@ h1 {
     }
 }
 
- 
+
+
