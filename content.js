@@ -17,7 +17,7 @@ window.SITE = {
     summary: "Software developer and data analyst in the Greater Toronto Area. I build full-stack apps backed by SQL, and I test and measure them.",
     sections: [
       { title: "What I work with", items: [
-        "<b>Software:</b> C#/.NET (ASP.NET Core, Blazor), Java (Spring Boot), Python (Flask, Django), JavaScript/TypeScript, React, Angular",
+        "<b>Software:</b> C#/.NET (ASP.NET Core, Blazor), Java (Spring Boot), Python (Flask, Django), JavaScript/TypeScript, React, and Angular.",
         "<b>Data:</b> SQL, pandas, scikit-learn, XGBoost, Streamlit. Projects include SaaS churn, payment funnel, and healthcare risk analysis."
       ]},
       { title: "Currently", items: [
