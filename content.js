@@ -6,7 +6,7 @@ window.SITE = {
 
   /* Header shown at the top of the page */
   name: "Hooman Vahdat",
-  tagline: "software developer · data science student · Toronto",
+  tagline: "Software Developer · Data Analyst · Toronto",
   githubButton: GH,
   photo: "hooman.gif",   /* your picture, shown beside your name */
   hint: "tap a node to explore, or switch to list view",   /* small line on the graphics page; "" to hide */
