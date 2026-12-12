@@ -81,11 +81,11 @@ window.SITE = {
 
     { title: "React Weather Dashboard", kind: "done", tag: "completed",
       desc: "React and Vite dashboard using Open-Meteo data and Recharts, deployed on Vercel.",
-      links: [{ text: "GitHub", url: GH + "/React-Weather-Dashboard" }, { text: "Live demo", url: "https://hooman-weather.vercel.app/" }] },
+      links: [{ text: "GitHub", url: GH + "/React-Weather-Dashboard" }, { text: "Live Site", url: "https://hooman-weather.vercel.app/" }] },
 
     { title: "Subtract", kind: "prog", tag: "in progress",
       desc: "A subscription tracker that needs no bank linking. Flask and SQLite, with receipt forwarding and reminders.",
-      links: [{ text: "Live site", url: "https://hoomanxo.github.io/subtract" }] },
+      links: [{ text: "GitHub", url: GH + "/Subract" },[{ text: "Live Site", url: "https://hoomanxo.github.io/subtract" }] },
 
     /* ---- Contact (keep last) ---- */
     { id: "contact", title: "Contact", kind: "contact", tag: "get in touch",
