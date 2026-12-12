@@ -1,5 +1,3 @@
-
-
 const GH = "https://github.com/hoomanv3xo";
 
 window.SITE = {
@@ -8,6 +6,11 @@ window.SITE = {
   name: "Hooman Vahdat",
   tagline: "Software Developer · Data Analyst · Toronto",
   githubButton: GH,
+  /* Resume files (put the PDFs in this folder). Use "" to hide a button. */
+  resume: "Hooman_Vahdat_Software_Developer.pdf",
+  resumeLabel: "Resume · Developer",
+  resume2: "Hooman_Vahdat_Software_Data_Analyst.pdf",
+  resume2Label: "Resume · Data Analyst",
   photo: "hooman.gif",   /* your picture, shown beside your name */
   hint: "tap a node to explore, or switch to list view",   /* small line on the graphics page; "" to hide */
 
@@ -48,7 +51,19 @@ window.SITE = {
     ]
   },
 
-   nodes: [
+  /* ------------------------------------------------------
+     NODES: the circles in the 3D graphic and the rows in the list.
+     kind:  "me" | "skill" | "done" | "prog" | "contact"
+            ("done" = green, "prog" = amber)
+     tag:   the small status label
+     desc:  the description
+     links: optional buttons, e.g. links: [{ text: "GitHub", url: "..." }, { text: "Live demo", url: "..." }]
+     To ADD A PROJECT: copy one project block, change the words,
+     and keep it between "Skills" and "Contact".
+     Projects are placed in the 3D scene automatically, in the order listed.
+     (Advanced: add  pos: [x, y, z]  to place one by hand.)
+     ------------------------------------------------------ */
+  nodes: [
     { id: "me", title: "Hooman", kind: "me", tag: "about me",
       pos: [-7, 0, 0],
       desc: "Software developer in the Toronto area. I'm studying for an M.Sc. in Data Science and a B.Sc. in Computer Science, part-time, and building a portfolio across data and full-stack work. I'm looking for junior to mid full-stack, backend or data analyst roles.",
@@ -85,7 +100,7 @@ window.SITE = {
 
     { title: "Subtract", kind: "prog", tag: "in progress",
       desc: "A subscription tracker that needs no bank linking. Flask and SQLite, with receipt forwarding and reminders.",
-      links: [{ text: "GitHub", url: GH + "/Subract" },[{ text: "Live Site", url: "https://hoomanxo.github.io/subtract" }] },
+      links: [{ text: "GitHub", url: GH + "/Subtract" }, { text: "Live Site", url: "https://hoomanxo.github.io/subtract" }] },
 
     /* ---- Contact (keep last) ---- */
     { id: "contact", title: "Contact", kind: "contact", tag: "get in touch",
