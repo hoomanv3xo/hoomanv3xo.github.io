@@ -14,7 +14,7 @@ window.SITE = {
   githubButton: GH,
   /* Resume files (put the PDFs in this folder). Use "" to hide a button. */
   resume: "Hooman.Vahdat.Software.Developer.pdf",
-  resumeLabel: "Resume · Developer",
+  resumeLabel: "Resume · Software Developer",
   resume2: "Hooman.Vahdat.Data.Analyst.pdf",
   resume2Label: "Resume · Data Analyst",
   photo: "hooman.gif",   /* your picture, shown beside your name */
