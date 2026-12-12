@@ -1,0 +1,181 @@
+/* ==========================================================
+   THEME COLORS: change colors here
+   ========================================================== */
+
+/* Graphics view, light mode */
+:root{
+  --bg:#e8eef1;        /* page background */
+  --ink:#14263a;       /* main text */
+  --mute:#5b6b7a;      /* secondary text */
+  --edge:#8fa3b3;      /* lines between nodes */
+  --panel:#f7fafb;     /* buttons and details panel */
+  --line:#c3d0d9;      /* borders */
+
+  /* node colors */
+  --c-me:#14263a;
+  --c-skill:#1f7a8c;
+  --c-done:#2e8b57;    /* completed */
+  --c-prog:#e09f3e;    /* in progress */
+  --c-contact:#c4503c;
+
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* Graphics view, dark mode (used automatically on dark devices) */
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1a26;--ink:#e6eef3;--mute:#93a4b3;--edge:#4d6376;--panel:#172635;--line:#2a3d4f;--c-me:#e6eef3}
+}
+
+/* List view colors (dark starfield) */
+#list{
+  --ink:#eaf1f7;
+  --mute:#a9b8c8;
+  --line:#2e3652;
+  --panel:rgba(12,14,28,.88);
+  --c-skill:#86d6e6;   /* headings and links */
+  --card:rgba(5,6,13,.62); /* dark panel behind text */
+}
+
+/* ==========================================================
+   LAYOUT (rarely needs changing)
+   ========================================================== */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;overflow:hidden}
+
+header{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px 0;z-index:2;pointer-events:none}
+h1{margin:0;font-size:clamp(26px,5vw,44px);font-weight:600;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:var(--mute);font-size:15px}
+body.lv header h1{color:#eaf1f7}
+body.lv header p,body.lv .legend{color:#a9b8c8}
+
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+
+/* bottom bar */
+.bar{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:2}
+.bar button,.bar a{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px;text-decoration:none;cursor:pointer}
+.bar button:focus-visible,.bar a:focus-visible,#close:focus-visible{outline:2px solid var(--c-skill);outline-offset:2px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+
+/* details panel */
+#panel{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;z-index:3;display:none}
+#panel.on{display:block}
+#panel h2{margin:0 0 2px;font-size:19px}
+#panel .tag{font-size:13px;color:var(--mute);font-family:'IBM Plex Mono',monospace}
+#panel p{margin:10px 0;line-height:1.5;font-size:15px}
+#panel a{color:var(--c-skill);font-size:14px}
+#close{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer}
+
+/* ==========================================================
+   LIST VIEW
+   ========================================================== */
+#list{
+  display:none;position:absolute;inset:0;overflow:auto;z-index:1;
+  padding:calc(env(safe-area-inset-top,0px) + 110px) 20px 90px;
+  background:#05060d url(starx.gif) repeat;   /* starfield image */
+  color:var(--ink);
+}
+#list.on{display:block}
+
+#back{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px;margin-bottom:12px;cursor:pointer}
+
+#list h3{font-size:12px;font-weight:400;font-family:'IBM Plex Mono',monospace;color:var(--c-skill);text-transform:uppercase;letter-spacing:.09em;margin:22px 0 6px}
+#list h3.ph{margin:26px 0 4px}
+
+/* intro card */
+#intro{max-width:640px;margin-bottom:6px;background:var(--card);border-radius:12px;padding:18px 20px}
+#intro h2{font-size:clamp(26px,5vw,36px);margin:0 0 6px;letter-spacing:-.02em}
+#intro p,#intro li{line-height:1.55;font-size:15px;margin:0 0 6px}
+#intro ul{margin:0;padding-left:18px}
+#intro li{padding:3px 0}
+#intro b{color:#fff}
+#intro a{color:var(--c-skill)}
+#intro .chips a{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:4px 8px 0 0;text-decoration:none;background:var(--panel)}
+
+/* project rows */
+#list ul#ul{list-style:none;margin:0;padding:0;max-width:640px}
+#ul li{padding:14px 0;border-bottom:1px solid var(--line);background:var(--card)}
+#ul b{font-size:17px}
+#ul span{display:block;font-size:13px;color:var(--mute);font-family:'IBM Plex Mono',monospace;margin:2px 0 6px}
+#ul p{margin:0;line-height:1.5;font-size:15px}
+#ul a{color:var(--c-skill)}
+
+/* ==========================================================
+   COLOR-CHANGING EFFECTS (green / white / red)
+   Change the three colors here.
+   ========================================================== */
+:root{--neon:#00aa44;--neon-hi:#00cc55;--red:#ce2b37;--flick-mid:#14263a}
+@media (prefers-color-scheme:dark){:root{--flick-mid:#fff}}
+body.lv{--flick-mid:#fff}
+
+/* Name flickers through green, white, red */
+h1{animation:triflicker 3s infinite alternate}
+@keyframes triflicker{
+  0%{color:var(--neon);text-shadow:0 0 10px var(--neon),0 0 20px var(--neon)}
+  40%{color:var(--flick-mid);text-shadow:0 0 10px var(--flick-mid)}
+  70%{color:var(--flick-mid)}
+  100%{color:var(--red);text-shadow:0 0 10px var(--red),0 0 25px var(--red)}}
+
+/* Header picture and hint */
+header{display:flex;align-items:center;gap:14px}
+#avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--neon);animation:triborder 3s infinite alternate}
+@keyframes triborder{
+  0%{border-color:var(--neon);box-shadow:0 0 10px var(--neon)}
+  50%{border-color:var(--flick-mid);box-shadow:0 0 8px var(--flick-mid)}
+  100%{border-color:var(--red);box-shadow:0 0 12px var(--red)}}
+.hint{font-family:'IBM Plex Mono',monospace;font-size:12px}
+body.lv .hint{display:none}
+
+/* List view: moving star overlay */
+#list::before{content:"";position:fixed;width:200%;height:200%;top:-50%;left:-50%;background:radial-gradient(white 1px,transparent 1px);background-size:50px 50px;opacity:.05;animation:stars 60s linear infinite;pointer-events:none}
+@keyframes stars{to{transform:translate(100px,100px)}}
+@keyframes flow{from{background-position:0}to{background-position:300%}}
+
+/* Text links: green neon, slide and growing underline on hover */
+#intro p:not(.chips) a{display:inline-block;position:relative;color:var(--neon);text-decoration:none;transition:.3s}
+#intro p:not(.chips) a:hover{color:#fff;text-shadow:0 0 5px var(--neon-hi),0 0 10px var(--neon-hi),0 0 20px var(--neon);transform:translateX(8px)}
+#intro p:not(.chips) a::after{content:"";position:absolute;left:0;bottom:-3px;width:0;height:2px;background:linear-gradient(90deg,#00aa44,#66ffaa,#00aa44);background-size:300%;transition:width .3s}
+#intro p:not(.chips) a:hover::after{width:100%;animation:flow 3s linear infinite}
+
+/* Buttons: red outline, glow on hover */
+#intro .chips a,#ul a{display:inline-flex;align-items:center;gap:8px;margin:4px 8px 0 0;padding:6px 12px;border:1px solid var(--red);border-radius:5px;color:var(--red);background:transparent;text-decoration:none;transition:.3s}
+#intro .chips a:hover,#ul a:hover{background:var(--red);color:#fff;box-shadow:0 0 10px var(--red),0 0 20px rgba(206,43,55,.6)}
+#intro .chips img{height:20px;width:auto;border-radius:3px}
+
+/* Project cards: white border, red glow and a flowing tricolor edge on hover */
+#ul li{position:relative;display:flex;flex-direction:column;border:2px solid #fff;border-radius:10px;padding:15px;margin-bottom:14px;overflow:hidden;transition:.3s}
+#ul li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#00aa44,#fff,#ce2b37,#00aa44);background-size:300%;opacity:0;transition:.3s}
+#ul li:hover{border-color:var(--red);box-shadow:0 0 10px var(--red),0 0 20px rgba(206,43,55,.5),0 0 5px var(--neon)}
+#ul li:hover::after{opacity:1;animation:flow 3s linear infinite}
+#ul b{color:var(--neon-hi)}
+#ul p{color:#ddd}
+#ul a{align-self:flex-start;margin-top:10px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+/* Link buttons on cards and in the details panel */
+#ul .row{display:flex;flex-wrap:wrap;margin-top:6px}
+#ul a{margin-top:4px}
+#panel a{margin-right:14px}
+
+/* ==========================================================
+   GRAPHICS VIEW: dark starfield theme (overrides the light colors above)
+   ========================================================== */
+:root{
+  --bg:#05060d;
+  --ink:#eaf1f7;
+  --mute:#a9b8c8;
+  --edge:#5f7790;
+  --panel:rgba(12,14,28,.88);
+  --line:#2e3652;
+  --c-me:#eaf1f7;
+  --c-skill:#4fc3d6;
+  --c-done:#34b36b;
+  --c-prog:#f0b04e;
+  --c-contact:#e0644f;
+  --flick-mid:#ffffff;
+}
+body{background:#05060d url(starx.gif) repeat}
