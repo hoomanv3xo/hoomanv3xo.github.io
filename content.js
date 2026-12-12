@@ -9,7 +9,7 @@ window.SITE = {
   /* Resume files (put the PDFs in this folder). Use "" to hide a button. */
   resume: "Hooman.Vahdat.Software.Developer.pdf",
   resumeLabel: "Resume · Developer",
-  resume2: "Hooman.Vahdat.Software.Data.Analyst.pdf",
+  resume2: "Hooman.Vahdat.Data.Analyst.pdf",
   resume2Label: "Resume · Data Analyst",
   photo: "hooman.gif",   /* your picture, shown beside your name */
   hint: "tap a node to explore, or switch to list view",   /* small line on the graphics page; "" to hide */
