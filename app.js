@@ -1,6 +1,14 @@
-
+/* ==========================================================
+   APP CODE: builds the page from content.js.
+   You normally don't need to edit this file.
+   ========================================================== */
 
 var SITE = window.SITE;
+if (!SITE) {   /* content.js has a typo (a missing comma, bracket or quote) */
+  document.body.style.overflow = "auto";
+  document.body.innerHTML = '<p style="padding:24px;font-family:sans-serif">content.js has a typo, so the page could not load. Open the browser console (F12) to see which line.</p>';
+  throw new Error("content.js failed to load");
+}
 var N = SITE.nodes;
 var $ = function (id) { return document.getElementById(id); };
 
@@ -41,6 +49,15 @@ projects.forEach(function (p) { EDGES.push([skills.id, p.id]); EDGES.push([p.id,
 $("name").textContent = SITE.name;
 $("tagline").textContent = SITE.tagline;
 $("gh").href = SITE.githubButton;
+var RESUMES = [];
+if (SITE.resume) RESUMES.push({ label: SITE.resumeLabel || "Resume", url: SITE.resume });
+if (SITE.resume2) RESUMES.push({ label: SITE.resume2Label || "Resume 2", url: SITE.resume2 });
+var prev = $("gh");
+RESUMES.forEach(function (r) {
+  var a = document.createElement("a");
+  a.textContent = r.label; a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+  prev.after(a); prev = a;
+});
 if (SITE.photo) $("avatar").src = SITE.photo; else $("avatar").style.display = "none";
 $("avatar").onerror = function () { this.style.display = "none"; };
 $("hint").textContent = SITE.hint || "";
@@ -55,7 +72,7 @@ $("hint").textContent = SITE.hint || "";
   h += "<h3>More</h3><p>" + I.more.map(function (m) {
     return m.url ? '<a href="' + m.url + '" target="_blank" rel="noopener">' + m.label + "</a>" : m.label;
   }).join(" · ") + "</p>";
-  h += "<h3>Contact me</h3><p>" + I.email + "</p><p class=\"chips\">" + I.buttons.map(function (b) {
+  h += "<h3>Contact me</h3><p>" + I.email + "</p><p class=\"chips\">" + RESUMES.concat(I.buttons).map(function (b) {
     return '<a href="' + b.url + '" target="_blank" rel="noopener">' +
       (b.icon ? '<img src="' + b.icon + '" alt="" onerror="this.remove()">' : "") + b.label + "</a>";
   }).join("") + "</p>";

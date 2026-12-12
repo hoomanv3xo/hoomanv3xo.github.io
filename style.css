@@ -160,3 +160,22 @@ body.lv .hint{display:none}
 #ul .row{display:flex;flex-wrap:wrap;margin-top:6px}
 #ul a{margin-top:4px}
 #panel a{margin-right:14px}
+
+/* ==========================================================
+   GRAPHICS VIEW: dark starfield theme (overrides the light colors above)
+   ========================================================== */
+:root{
+  --bg:#05060d;
+  --ink:#eaf1f7;
+  --mute:#a9b8c8;
+  --edge:#5f7790;
+  --panel:rgba(12,14,28,.88);
+  --line:#2e3652;
+  --c-me:#eaf1f7;
+  --c-skill:#4fc3d6;
+  --c-done:#34b36b;
+  --c-prog:#f0b04e;
+  --c-contact:#e0644f;
+  --flick-mid:#ffffff;
+}
+body{background:#05060d url(starx.gif) repeat}

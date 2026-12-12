@@ -1,3 +1,9 @@
+/* ==========================================================
+   CONTENT: edit your text here. You rarely need other files.
+   - Text in quotes can include <b>bold</b> and other simple HTML.
+   - Keep the commas and quotes. Each block is { ... },
+   ========================================================== */
+
 const GH = "https://github.com/hoomanv3xo";
 
 window.SITE = {
@@ -7,9 +13,9 @@ window.SITE = {
   tagline: "Software Developer · Data Analyst · Toronto",
   githubButton: GH,
   /* Resume files (put the PDFs in this folder). Use "" to hide a button. */
-  resume: "Hooman.Vahdat.Software.Developer.pdf",
+  resume: "Hooman_Vahdat_Software_Developer.pdf",
   resumeLabel: "Resume · Developer",
-  resume2: "Hooman.Vahdat.Data.Analyst.pdf",
+  resume2: "Hooman_Vahdat_Software_Data_Analyst.pdf",
   resume2Label: "Resume · Data Analyst",
   photo: "hooman.gif",   /* your picture, shown beside your name */
   hint: "tap a node to explore, or switch to list view",   /* small line on the graphics page; "" to hide */
