@@ -13,9 +13,9 @@ window.SITE = {
   tagline: "Software Developer · Data Analyst · Toronto",
   githubButton: GH,
   /* Resume files (put the PDFs in this folder). Use "" to hide a button. */
-  resume: "Hooman_Vahdat_Software_Developer.pdf",
+  resume: "Hooman.Vahdat.Software.Developer.pdf",
   resumeLabel: "Dev Resume",
-  resume2: "Hooman_Vahdat_Software_Data_Analyst.pdf",
+  resume2: "Hooman.Vahdat.Data.Analyst.pdf",
   resume2Label: "Data Resume",
   photo: "hooman.gif",   /* your picture, shown beside your name */
   hint: "tap a node to explore, or switch to list view",   /* small line on the graphics page; "" to hide */
@@ -80,6 +80,11 @@ window.SITE = {
       desc: "Languages: C#, Python, Java, JavaScript, T-SQL. Frameworks: ASP.NET Core, Blazor, Entity Framework Core, Spring Boot, Flask. Data and tools: SQL Server, MySQL, SQLite, xUnit, REST APIs, GitHub Actions, Git." },
 
     /* ---- Projects ---- */
+
+     { title: "Pocket Forecast", kind: "done", tag: "in progress",
+      desc: "A React Native weather app for iPhone. Search for a city and see current conditions and a 7-day forecast. I built it to learn mobile development after creating the web version of the same idea, porting the API layer and writing the navigation and touch UI from scratch.",
+      links: [{ text: "GitHub", url: GH + "/mobileforecast" }] },
+     
     { title: "Ticket Tracker", kind: "done", tag: "completed",
       desc: "Support-ticket app in Blazor with EF Core and SQL Server: status workflow, filtering, comments, T-SQL stored procedures and a view, and xUnit tests.",
       links: [{ text: "GitHub", url: GH + "/TicketTracker" }] },
