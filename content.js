@@ -1,8 +1,4 @@
-/* ==========================================================
-   CONTENT: edit your text here. You rarely need other files.
-   - Text in quotes can include <b>bold</b> and other simple HTML.
-   - Keep the commas and quotes. Each block is { ... },
-   ========================================================== */
+
 
 const GH = "https://github.com/hoomanv3xo";
 
