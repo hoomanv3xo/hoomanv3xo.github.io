@@ -13,10 +13,10 @@ window.SITE = {
   tagline: "Software Developer · Data Analyst · Toronto",
   githubButton: GH,
   /* Resume files (put the PDFs in this folder). Use "" to hide a button. */
-  resume: "Hooman.Vahdat.Software.Developer.pdf",
-  resumeLabel: "Resume · Software Developer",
-  resume2: "Hooman.Vahdat.Data.Analyst.pdf",
-  resume2Label: "Resume · Data Analyst",
+  resume: "Hooman_Vahdat_Software_Developer.pdf",
+  resumeLabel: "Dev Resume",
+  resume2: "Hooman_Vahdat_Software_Data_Analyst.pdf",
+  resume2Label: "Data Resume",
   photo: "hooman.gif",   /* your picture, shown beside your name */
   hint: "tap a node to explore, or switch to list view",   /* small line on the graphics page; "" to hide */
 
@@ -73,18 +73,13 @@ window.SITE = {
     { id: "me", title: "Hooman", kind: "me", tag: "about me",
       pos: [-7, 0, 0],
       desc: "Software developer in the Toronto area. I'm studying for an M.Sc. in Data Science and a B.Sc. in Computer Science, part-time, and building a portfolio across data and full-stack work. I'm looking for junior to mid full-stack, backend or data analyst roles.",
-      link: GH, linkText: "github.com/hoomanv3xo" },
+      links: [{ text: "GitHub", url: GH }] },
 
     { id: "skills", title: "Skills", kind: "skill", tag: "stack",
       pos: [-3.8, 0, 0],
       desc: "Languages: C#, Python, Java, JavaScript, T-SQL. Frameworks: ASP.NET Core, Blazor, Entity Framework Core, Spring Boot, Flask. Data and tools: SQL Server, MySQL, SQLite, xUnit, REST APIs, GitHub Actions, Git." },
 
     /* ---- Projects ---- */
-
-     { title: "Pocket Forecast", kind: "done", tag: "in progress",
-      desc: "A React Native weather app for iPhone. Search for a city and see current conditions and a 7-day forecast. I built it to learn mobile development after creating the web version of the same idea, porting the API layer and writing the navigation and touch UI from scratch.",
-      links: [{ text: "GitHub", url: GH + "/mobileforecast" }] },
-     
     { title: "Ticket Tracker", kind: "done", tag: "completed",
       desc: "Support-ticket app in Blazor with EF Core and SQL Server: status workflow, filtering, comments, T-SQL stored procedures and a view, and xUnit tests.",
       links: [{ text: "GitHub", url: GH + "/TicketTracker" }] },
@@ -109,6 +104,10 @@ window.SITE = {
       desc: "React and Vite dashboard using Open-Meteo data and Recharts, deployed on Vercel.",
       links: [{ text: "GitHub", url: GH + "/React-Weather-Dashboard" }, { text: "Live Site", url: "https://hooman-weather.vercel.app/" }] },
 
+    { title: "Dataset Explorer", kind: "done", tag: "completed",
+      desc: "Vue frontend with a Flask and pandas backend: upload a CSV, preview it, and see column stats and charts.",
+      links: [{ text: "GitHub", url: GH + "/dataset-explorer" }] },
+
     { title: "Subtract", kind: "prog", tag: "in progress",
       desc: "A subscription tracker that needs no bank linking. Flask and SQLite, with receipt forwarding and reminders.",
       links: [{ text: "GitHub", url: GH + "/Subtract" }, { text: "Live Site", url: "https://hoomanxo.github.io/subtract" }] },
@@ -117,6 +116,6 @@ window.SITE = {
     { id: "contact", title: "Contact", kind: "contact", tag: "get in touch",
       pos: [6.6, 0, 0],
       desc: "Open to freelance work and full-time roles. The fastest way to reach me is through GitHub.",
-      link: GH, linkText: "github.com/hoomanv3xo" }
+      links: [{ text: "GitHub", url: GH }] }
   ]
 };

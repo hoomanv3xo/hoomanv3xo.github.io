@@ -179,3 +179,6 @@ body.lv .hint{display:none}
   --flick-mid:#ffffff;
 }
 body{background:#05060d url(starx.gif) repeat}
+
+/* List view: hide the 3D legend and the duplicate bottom-bar links (only "View as 3D" stays) */
+body.lv .legend,body.lv .bar a{display:none}
