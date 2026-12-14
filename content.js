@@ -22,7 +22,7 @@ window.SITE = {
     summary: "Software developer and data analyst in the Greater Toronto Area. I build full-stack apps backed by SQL, and I test and measure them.",
     sections: [
       { title: "What I work with", items: [
-        "<b>Software:</b> C#/.NET (ASP.NET Core, Blazor), Java (Spring Boot), Python (Flask, Django), JavaScript/TypeScript, React, and Angular.",
+        "<b>Software:</b> React Native, TypeScript, Expo,  C#/.NET (ASP.NET Core, Blazor), Java (Spring Boot), Python (Flask, Django), JavaScript/TypeScript, React, and Angular.",
         "<b>Data:</b> SQL, pandas, scikit-learn, XGBoost, Streamlit. Projects include SaaS churn, payment funnel, and healthcare risk analysis."
       ]},
       { title: "Currently", items: [
@@ -68,12 +68,12 @@ window.SITE = {
   nodes: [
     { id: "me", title: "Hooman", kind: "me", tag: "about me",
       pos: [-7, 0, 0],
-      desc: "Software developer in the Toronto area. I'm studying for an M.Sc. in Data Science and a B.Sc. in Computer Science, part-time, and building a portfolio across data and full-stack work. I'm looking for junior to mid full-stack, backend or data analyst roles.",
+      desc: "Software developer in the Toronto area. I'm studying for a B.Sc. in Computer Science and building a portfolio across data and full-stack work. I'm looking for junior to mid full-stack, backend or data analyst roles.",
       links: [{ text: "GitHub", url: GH }] },
 
     { id: "skills", title: "Skills", kind: "skill", tag: "stack",
       pos: [-3.8, 0, 0],
-      desc: "Languages: C#, Python, Java, JavaScript, T-SQL. Frameworks: ASP.NET Core, Blazor, Entity Framework Core, Spring Boot, Flask. Data and tools: SQL Server, MySQL, SQLite, xUnit, REST APIs, GitHub Actions, Git." },
+      desc: "Languages: React Native, TypeScript, Expo, C#, Python, Java, JavaScript, T-SQL. Frameworks: ASP.NET Core, Blazor, Entity Framework Core, Spring Boot, Flask. Data and tools: SQL Server, MySQL, SQLite, xUnit, REST APIs, GitHub Actions, Git." },
 
     /* ---- Projects ---- */
 
