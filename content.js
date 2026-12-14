@@ -82,12 +82,7 @@ window.SITE = {
     /* ---- Projects ---- */
 
      { title: "Pocket Forecast A React Native weather app for iPhone", kind: "done", tag: "in progress",
-      desc: "Search for a city and see current conditions and a 7-day forecast. I built it to learn mobile development after creating the web version of the same idea, porting the API layer and writing the navigation and touch UI from scratch.
-      City search with region and country, up to 5 matches
-      Current temperature, feels-like, humidity, wind, and conditions
-      7-day forecast with highs and lows, plus a °C/°F toggle
-      Loading, "not found", and network-error states with a retry button
-      Built with: React Native · Expo (SDK 58) · TypeScript · Expo Router · Open-Meteo API
+      desc: "Search for a city and see current conditions and a 7-day forecast. I built it to learn mobile development after creating the web version of the same idea, porting the API layer and writing the navigation and touch UI from scratch.",
       links: [{ text: "GitHub", url: GH + "/mobileforecast" }] },
      
     { title: "Ticket Tracker", kind: "done", tag: "completed",
