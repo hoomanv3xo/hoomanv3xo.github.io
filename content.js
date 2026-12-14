@@ -81,8 +81,8 @@ window.SITE = {
 
     /* ---- Projects ---- */
 
-     { title: "Pocket Forecast A React Native weather app for iPhone", kind: "done", tag: "in progress",
-      desc: "Search for a city and see current conditions and a 7-day forecast. I built it to learn mobile development after creating the web version of the same idea, porting the API layer and writing the navigation and touch UI from scratch.",
+     { title: "Pocket Forecast", kind: "done", tag: "in progress",
+      desc: "A React Native weather app for iPhone. Search for a city and see current conditions and a 7-day forecast. I built it to learn mobile development after creating the web version of the same idea, porting the API layer and writing the navigation and touch UI from scratch.",
       links: [{ text: "GitHub", url: GH + "/mobileforecast" }] },
      
     { title: "Ticket Tracker", kind: "done", tag: "completed",
