@@ -77,9 +77,9 @@ window.SITE = {
 
     /* ---- Projects ---- */
 
-     { title: "Pocket Forecast", kind: "prog", tag: "in progress",
-      desc: "A React Native weather app for iPhone. Search for a city and see current conditions and a 7-day forecast. I built it to learn mobile development after creating the web version of the same idea, porting the API layer and writing the navigation and touch UI from scratch.",
-      links: [{ text: "GitHub", url: GH + "/mobileforecast" }] },
+     { title: "Pocket Forecast", kind: "done", tag: "completed",
+       desc: "A React Native (Expo) weather app for iPhone. Search for a city, see current conditions and a 7-day forecast, and save favorite cities on the device with AsyncStorage. I ported the API layer from my React dashboard, wrote the navigation and touch UI from scratch, and covered the helper modules with 28 Jest tests.",
+       links: [{ text: "GitHub", url: GH + "/mobileforecast" }] },
      
     { title: "Ticket Tracker", kind: "done", tag: "completed",
       desc: "Support-ticket app in Blazor with EF Core and SQL Server: status workflow, filtering, comments, T-SQL stored procedures and a view, and xUnit tests.",
