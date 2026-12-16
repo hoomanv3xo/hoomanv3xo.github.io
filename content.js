@@ -77,8 +77,12 @@ window.SITE = {
 
     /* ---- Projects ---- */
 
-     { title: "Pocket Forecast", kind: "done", tag: "completed",
-       desc: "A React Native (Expo) weather app for iPhone. Search for a city, see current conditions and a 7-day forecast, and save favorite cities on the device with AsyncStorage. I ported the API layer from my React dashboard, wrote the navigation and touch UI from scratch, and covered the helper modules with 28 Jest tests.",
+     { title: "Laptop Dashboard: Live laptop stats on your iPhone, over Wi-Fi.", kind: "done", tag: "completed",
+       desc: "A Flask and psutil server on the laptop exposes a token-protected, read-only JSON API. An Expo app in TypeScript polls it every few seconds and shows CPU per core, memory, battery, disks, network speed and the top apps, with clear messages when the laptop can't be reached.",
+       links: [{ text: "GitHub", url: GH + "/laptop-dashboard" }] },
+
+     { title: "Pocket Forecast: A React Native (Expo) weather app for iPhone", kind: "done", tag: "completed",
+       desc: "Search for a city, see current conditions and a 7-day forecast, and save favorite cities on the device with AsyncStorage. I ported the API layer from my React dashboard, wrote the navigation and touch UI from scratch, and covered the helper modules with 28 Jest tests.",
        links: [{ text: "GitHub", url: GH + "/mobileforecast" }] },
      
     { title: "Ticket Tracker", kind: "done", tag: "completed",
