@@ -37,8 +37,6 @@ window.SITE = {
     ],
     /* Add a "url" to any of these to make it a link */
     more: [
-      { label: "GitHub",        url: GH },
-      { label: "LinkedIn",      url: "https://www.linkedin.com/in/hoomanvahdat" },
       { label: "Blog",          url: "http://hoomanvahdat0.github.io" },
       { label: "Indie Hackers", url: "https://www.indiehackers.com/hoomanxo" },
       { label: "Upwork",        url: "https://www.upwork.com/freelancers/~01296bbcc2396a072c?mp_source=share" }
