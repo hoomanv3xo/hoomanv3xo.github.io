@@ -82,6 +82,11 @@ window.SITE = {
      { title: "Pocket Forecast", kind: "done", tag: "completed",
        desc: "A React Native (Expo) weather app for iPhone. Search for a city, see current conditions and a 7-day forecast, and save favorite cities on the device with AsyncStorage. I ported the API layer from my React dashboard, wrote the navigation and touch UI from scratch, and covered the helper modules with 28 Jest tests.",
        links: [{ text: "GitHub", url: GH + "/mobileforecast" }] },
+    
+     { title: "Train Signal Simulator", kind: "done", tag: "completed",
+       desc: "C++17 railway signalling simulator with a fail-safe sensor rule and 29 automated tests. Trains run on a one-way line split into track blocks, each protected by a RED, YELLOW or GREEN signal. Every tick, an interlocking reads the block sensors, sets the signals and moves the trains forward, stopping any train at a red signal.",
+       links: [{ text: "GitHub", url: GH + "/train-signal-sim" }] },
+    
      
     { title: "Ticket Tracker", kind: "done", tag: "completed",
       desc: "Support-ticket app in Blazor with EF Core and SQL Server: status workflow, filtering, comments, T-SQL stored procedures and a view, and xUnit tests.",
