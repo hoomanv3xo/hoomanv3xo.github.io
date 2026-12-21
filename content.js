@@ -74,51 +74,48 @@ window.SITE = {
       desc: "Languages: React Native, TypeScript, Expo, C#, Python, Java, JavaScript, T-SQL. Frameworks: ASP.NET Core, Blazor, Entity Framework Core, Spring Boot, Flask. Data and tools: SQL Server, MySQL, SQLite, xUnit, REST APIs, GitHub Actions, Git." },
 
     /* ---- Projects ---- */
-
-     { title: "Laptop Dashboard", kind: "done", tag: "completed",
-       desc: "Live laptop stats on your iPhone, over Wi-Fi. A Flask and psutil server on the laptop exposes a token-protected, read-only JSON API. An Expo app in TypeScript polls it every few seconds and shows CPU per core, memory, battery, disks, network speed and the top apps, with clear messages when the laptop can't be reached.",
-       links: [{ text: "GitHub", url: GH + "/laptop-dashboard" }] },
-
-     { title: "Pocket Forecast", kind: "done", tag: "completed",
-       desc: "A React Native (Expo) weather app for iPhone. Search for a city, see current conditions and a 7-day forecast, and save favorite cities on the device with AsyncStorage. I ported the API layer from my React dashboard, wrote the navigation and touch UI from scratch, and covered the helper modules with 28 Jest tests.",
-       links: [{ text: "GitHub", url: GH + "/mobileforecast" }] },
     
-     { title: "Train Signal Simulator", kind: "done", tag: "completed",
-       desc: "C++17 railway signalling simulator with a fail-safe sensor rule and 29 automated tests. Trains run on a one-way line split into track blocks, each protected by a RED, YELLOW or GREEN signal. Every tick, an interlocking reads the block sensors, sets the signals and moves the trains forward, stopping any train at a red signal.",
-       links: [{ text: "GitHub", url: GH + "/train-signal-sim" }] },
-    
-     
-    { title: "Ticket Tracker", kind: "done", tag: "completed",
-      desc: "Support-ticket app in Blazor with EF Core and SQL Server: status workflow, filtering, comments, T-SQL stored procedures and a view, and xUnit tests.",
-      links: [{ text: "GitHub", url: GH + "/TicketTracker" }] },
+       { title: "Weather Dashboard on Azure", kind: "done", tag: "completed",
+  desc: "React and TypeScript weather dashboard deployed on Azure Static Web Apps. Search any city for current conditions, a 24-hour temperature chart and a daily forecast. A serverless Azure Functions API in Node.js and TypeScript saves favourite cities to Azure Table Storage, and GitHub Actions runs 74 Jest tests before every deploy.",
+  links: [{ text: "Live demo", url: "https://lemon-field-06b26b110.6.azurestaticapps.net" },
+          { text: "GitHub", url: GH + "/azure-weather-dashboard" }] },
 
-    { title: "CSV Analytics Dashboard", kind: "done", tag: "completed",
-      desc: "Spring Boot + MySQL. Upload a CSV and get descriptive statistics and charts back. Rows are saved with batched JDBC inserts (batch size 1,000, rewriteBatchedStatements=true), and a built-in timing panel shows where the time goes. A 50,000-row file uploads and charts in about 3.1 s (average of 3 runs).",
-      links: [{ text: "GitHub", url: GH + "/spring-data-dashboard" }] },
+{ title: "Ticket Tracker", kind: "done", tag: "completed",
+  desc: "C# and .NET support ticket tracker built with Blazor and Entity Framework Core over SQL Server. Users create, update and track tickets, with T-SQL queries behind the views and xUnit tests covering the core logic.",
+  links: [{ text: "GitHub", url: GH + "/ticket-tracker" }] },
 
-    { title: "Dept Data Assistant", kind: "done", tag: "completed",
-      desc: "A Flask app where an LLM agent answers natural-language questions by calling SQLite query tools. Passed a 15-question eval (15/15) at 3.5 s average response.",
-      links: [{ text: "GitHub", url: GH + "/dept-data-agent" }] },
+{ title: "Department Data Assistant", kind: "done", tag: "completed",
+  desc: "Flask AI agent that answers plain-English questions about a synthetic university database. The Cohere API picks which SQL tool to call over SQLite, then writes the answer. Passed 15 of 15 evaluation questions with a 3.5 second average response time.",
+  links: [{ text: "GitHub", url: GH + "/dept-data-agent" }] },
 
-    { title: "Subscription Analysis", kind: "done", tag: "completed",
-      desc: "MySQL cleaning and analysis of nine raw CSV datasets (customers, subscriptions, payments, cancellations, frontend events), with a schema, cleaning scripts, 13 analysis queries and a reporting view.",
-      links: [{ text: "GitHub", url: GH + "/Subscription-Data-Cleaning-Analysis-Project" }] },
+{ title: "CSV Analytics Dashboard", kind: "done", tag: "completed",
+  desc: "Spring Boot and MySQL dashboard in Java 21 that loads CSV files through JPA and shows the results in Chart.js charts. Batched JDBC inserts of 1,000 rows load 50,000 rows in about 3.1 seconds.",
+  links: [{ text: "GitHub", url: GH + "/spring-data-dashboard" }] },
 
-    { title: "Payment Funnel Analysis", kind: "done", tag: "completed",
-      desc: "Funnel analysis of payment data, built on a synthetic dataset.",
-      links: [{ text: "GitHub", url: GH + "/Payment-Funnel-Analysis-SaaS-FinTech" }] },
+{ title: "GPU Inference Bench", kind: "done", tag: "completed",
+  desc: "CUDA C++ and LLM inference benchmarks run on a Google Colab T4 GPU. A tiled matrix multiply kernel ran about 2.1x faster than the naive version at 4096, measured against cuBLAS. vLLM served Qwen2.5 0.5B 4.8x faster than Hugging Face Transformers at batch 1 and 2.2x faster at batch 64.",
+  links: [{ text: "GitHub", url: GH + "/gpu-inference-bench" }] },
 
-    { title: "React Weather Dashboard", kind: "done", tag: "completed",
-      desc: "React and Vite dashboard using Open-Meteo data and Recharts, deployed on Vercel.",
-      links: [{ text: "GitHub", url: GH + "/React-Weather-Dashboard" }, { text: "Live Site", url: "https://hooman-weather.vercel.app/" }] },
+{ title: "Train Signal Simulator", kind: "done", tag: "completed",
+  desc: "C++17 railway signalling simulator with a fail-safe sensor rule and 29 automated tests. Trains run on a one-way line split into track blocks, each protected by a RED, YELLOW or GREEN signal. Every tick, an interlocking reads the block sensors, sets the signals and moves the trains forward, stopping any train at a red signal.",
+  links: [{ text: "GitHub", url: GH + "/train-signal-sim" }] },
 
-    { title: "Dataset Explorer", kind: "done", tag: "completed",
-      desc: "Vue frontend with a Flask and pandas backend: upload a CSV, preview it, and see column stats and charts.",
-      links: [{ text: "GitHub", url: GH + "/dataset-explorer" }] },
+{ title: "Laptop Dashboard", kind: "done", tag: "completed",
+  desc: "iPhone app built with Expo and TypeScript that shows live stats from a Windows laptop over Wi-Fi. A read-only Flask server uses psutil to report CPU, memory and running processes as JSON.",
+  links: [{ text: "GitHub", url: GH + "/laptop-dashboard" }] },
 
-    { title: "Subtract", kind: "prog", tag: "in progress",
-      desc: "A subscription tracker that needs no bank linking. Flask and SQLite, with receipt forwarding and reminders.",
-      links: [{ text: "GitHub", url: GH + "/Subtract" }, { text: "Live Site", url: "https://hoomanxo.github.io/subtract" }] },
+{ title: "Subtract", kind: "done", tag: "completed",
+  desc: "Subscription tracker that needs no bank linking. Add subscriptions to see monthly and yearly totals, categories and renewal dates, with cancel links, calendar reminders and backup and restore. Data stays in the browser, with no account needed.",
+  links: [{ text: "Live demo", url: "https://hoomanxo.github.io/subtract/" }] },
+
+{ title: "Dataset Explorer", kind: "done", tag: "completed",
+  desc: "Vue 3 front end with a Flask and pandas back end. Upload a CSV to preview it as a table, see stats for each column and check correlations between columns.",
+  links: [{ text: "GitHub", url: GH + "/dataset-explorer" }] },
+
+{ title: "Diabetes Prediction System", kind: "done", tag: "completed",
+  desc: "Streamlit web app with a scikit-learn Random Forest trained on the Pima dataset of 768 patients, plus a live BMI calculator. Balanced class weights raised cross-validated recall from about 59% to 68%, with 76.9% accuracy.",
+  links: [{ text: "Live demo", url: "https://hooman-diabetes-prediction-system.streamlit.app" },
+          { text: "GitHub", url: GH + "/diabetes-prediction-system" }] },
 
     /* ---- Contact (keep last) ---- */
     { id: "contact", title: "Contact", kind: "contact", tag: "get in touch",
