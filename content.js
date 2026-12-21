@@ -76,8 +76,8 @@ window.SITE = {
     /* ---- Projects ---- */
     
        { title: "Weather Dashboard on Azure", kind: "done", tag: "completed",
-  desc: "React and TypeScript weather dashboard deployed on Azure Static Web Apps. Search any city for current conditions, a 24-hour temperature chart and a daily forecast. A serverless Azure Functions API in Node.js and TypeScript saves favourite cities to Azure Table Storage, and GitHub Actions runs 74 Jest tests before every deploy.",
-  links: [{ text: "Live demo", url: "https://lemon-field-06b26b110.6.azurestaticapps.net" },
+         desc: "React and TypeScript weather dashboard deployed on Azure Static Web Apps. Search any city for current conditions, a 24-hour temperature chart and a daily forecast. A serverless Azure Functions API in Node.js and TypeScript saves favourite cities to Azure Table Storage, and GitHub Actions runs 74 Jest tests before every deploy.",
+         links: [{ text: "Live demo", url: "https://lemon-field-06b26b110.6.azurestaticapps.net" },
           { text: "GitHub", url: GH + "/azure-weather-dashboard" }] },
 
 { title: "Ticket Tracker", kind: "done", tag: "completed",
