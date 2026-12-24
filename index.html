@@ -2,56 +2,66 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Hooman Vahdat · Software &amp; Data</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hooman Vahdat · Software &amp; Data</title>
+<meta name="claude:search" content="Preview of a restyled personal portfolio site for a software developer and data analyst. A charcoal page with a top navigation bar, a left-to-right graph of projects over a starfield, and a list view with a stats strip, filter chips and a two-column project grid. Green accent, a large colour-cycling name, and wide bold headings, and project cards that glow in their category colour on hover.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header>
-  <img id="avatar" alt="Hooman Vahdat">
-  <div>
-    <h1 id="name"></h1>
-    <p id="tagline"></p>
-    <p class="hint" id="hint"></p>
+<nav>
+  <div class="avatar"><img id="pPhoto" src="hooman.gif" alt="Hooman Vahdat" width="52" height="52" onerror="this.remove()"><span aria-hidden="true">HV</span></div>
+  <div class="who"><b id="pName">Hooman Vahdat</b><span id="pTag"></span></div>
+  <div class="tabs">
+    <button class="tab on" id="tGraph">Graph</button>
+    <button class="tab" id="tList">List</button>
+    <a class="tab hide-sm" id="pGithub" href="https://github.com/hoomanv3xo" target="_blank" rel="noopener">GitHub</a>
+    <div class="menu" id="menu">
+      <button class="tab cta" id="menuBtn" aria-expanded="false">Resume ▾</button>
+      <div class="drop" id="pResumes"></div>
+    </div>
   </div>
-</header>
+</nav>
 
-<!-- 3D graphic -->
-<canvas id="c" aria-label="3D pipeline of my work. Use list view for a text version."></canvas>
-
-<!-- List view (filled in by app.js from content.js) -->
-<div id="list">
-  <button id="back">← Back to graphics</button>
-  <section id="intro"></section>
-  <h3 class="ph">Projects</h3>
-  <ul id="ul"></ul>
+<canvas id="graph" aria-label="Map of my work. Use list view for a text version."></canvas>
+<div class="gtitle"><p>Tap a node to explore, or switch to list view.</p></div>
+<div class="legend">
+  <span><i style="background:var(--skills)"></i>skills</span>
+  <span><i style="background:var(--done)"></i>completed</span>
+  <span><i style="background:var(--wip)"></i>in progress</span>
 </div>
+<aside class="drawer" id="drawer" aria-live="polite"><button class="close" id="dClose" aria-label="Close">×</button><div id="dBody"></div></aside>
 
-<!-- Details panel that opens when a node is clicked -->
-<div id="panel" role="dialog" aria-live="polite">
-  <button id="close" aria-label="Close">×</button>
-  <h2 id="pt"></h2>
-  <div class="tag" id="pg"></div>
-  <p id="pd"></p>
-  <div id="pl"></div>
-</div>
-
-<!-- Bottom bar -->
-<div class="bar">
-  <button id="view">View as list</button>
-  <a id="gh" target="_blank" rel="noopener">GitHub</a>
-  <div class="legend">
-    <span><i style="background:var(--c-skill)"></i>skills</span>
-    <span><i style="background:var(--c-done)"></i>completed</span>
-    <span><i style="background:var(--c-prog)"></i>in progress</span>
+<main id="list">
+  <header class="hero"><div class="in">
+    <h2>Hi, I’m <em id="pFirst"></em>.</h2>
+    <p id="pBio"></p>
+    <div class="stats" id="stats"></div>
+  </div></header>
+  <div class="in grid">
+    <aside>
+      <section><h3>What I work with</h3>
+        <p style="margin:0 0 6px;font-size:14px;color:var(--muted)">Software</p>
+        <div class="tags" id="swTags"></div>
+        <p style="margin:12px 0 6px;font-size:14px;color:var(--muted)">Data</p>
+        <div class="tags" id="dataTags"></div>
+        <p id="pDataNote" style="margin:10px 0 0;font-size:14px;color:#e5e7eb"></p>
+      </section>
+      <section><h3>Currently</h3><ul id="pCurrently"></ul></section>
+      <section><h3>Education</h3><ul id="pEducation"></ul></section>
+      <section><h3>More</h3><div class="links" id="moreLinks"></div></section>
+      <section><h3>Contact me</h3><p id="pEmail" style="margin:0"></p><div class="links" id="contactLinks"></div></section>
+    </aside>
+    <div>
+      <div class="ph"><h3>Projects</h3><div class="chips" id="chips"></div></div>
+      <div class="projects" id="projects"></div>
+    </div>
   </div>
-</div>
+</main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="content.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

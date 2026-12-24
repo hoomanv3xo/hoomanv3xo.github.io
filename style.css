@@ -1,184 +1,146 @@
-/* ==========================================================
-   THEME COLORS: change colors here
-   ========================================================== */
+/* style.css: colours, fonts and layout for the site */
+  :root{
+    --bg:#131115; --bg-2:#1a171c; --card:#1e1a20; --card-hi:#262128;
+    --ink:#ffffff; --muted:#a3a7b0; --line:#2e2930;
+    --accent:#4ade80; --accent-ink:#052e16; --nav:80px;
+    --skills:#7cc4f2; --done:#6ee7b7; --wip:#f5c26b; --contact:#f87171;
+    --head:"Archivo",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html,body{margin:0;height:100%;color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+  html{background:var(--bg)}
+  /* Starfield (starx.gif) tiled behind both the graph and the list */
+  body{overflow:hidden;background:var(--bg) url("starx.gif") repeat}
+  a{color:inherit}
+  button{font:inherit}
 
-/* Graphics view, light mode */
-:root{
-  --bg:#e8eef1;        /* page background */
-  --ink:#14263a;       /* main text */
-  --mute:#5b6b7a;      /* secondary text */
-  --edge:#8fa3b3;      /* lines between nodes */
-  --panel:#f7fafb;     /* buttons and details panel */
-  --line:#c3d0d9;      /* borders */
+  /* Top nav replaces the floating header and the bottom dock */
+  nav{position:fixed;top:0;left:0;right:0;z-index:10;height:calc(var(--nav) + env(safe-area-inset-top));
+    padding:env(safe-area-inset-top) 24px 0;display:flex;align-items:center;gap:14px;
+    background:var(--bg);border-bottom:1px solid var(--line)}
+  .avatar{position:relative;width:52px;height:52px;border-radius:50%;flex:none;overflow:hidden;
+    display:grid;place-items:center;background:var(--accent);
+    box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+  .avatar span{font:800 15px var(--head);font-stretch:112%;color:var(--accent-ink)}
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#000}
+  .who b{display:block;font:800 clamp(22px,3.2vw,30px)/1.05 var(--head);font-stretch:112%;letter-spacing:-.3px;
+    animation:namecycle 9s ease-in-out infinite}
+  /* Name colour slowly cycles red -> green -> white, like the live site */
+  @keyframes namecycle{
+    0%,100%{color:#f87171;text-shadow:0 0 14px rgba(248,113,113,.55)}
+    33%{color:#4ade80;text-shadow:0 0 14px rgba(74,222,128,.55)}
+    66%{color:#ffffff;text-shadow:0 0 14px rgba(255,255,255,.45)}}
+  .who span{font-size:13px;color:var(--muted)}
+  .tabs{margin-left:auto;display:flex;gap:4px;align-items:center}
+  .tab{padding:9px 14px;border-radius:8px;border:0;background:none;color:var(--muted);cursor:pointer;font-weight:500;font-size:14.5px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+  .tab:hover,.tab:focus-visible{color:var(--ink);background:var(--card);outline:none}
+  .tab.on{color:var(--ink);background:var(--card)}
+  .tab.cta{background:var(--accent);color:var(--accent-ink);font-weight:600;margin-left:6px}
+  .tab.cta:hover{filter:brightness(1.08);background:var(--accent);color:var(--accent-ink)}
+  .menu{position:relative}
+  .menu .drop{position:absolute;right:0;top:46px;min-width:180px;padding:6px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:none}
+  .menu.open .drop{display:block}
+  .drop a{display:block;padding:10px 12px;border-radius:6px;text-decoration:none;font-size:14.5px}
+  .drop a:hover{background:var(--card-hi)}
 
-  /* node colors */
-  --c-me:#14263a;
-  --c-skill:#1f7a8c;
-  --c-done:#2e8b57;    /* completed */
-  --c-prog:#e09f3e;    /* in progress */
-  --c-contact:#c4503c;
+  /* Graph view: dot grid instead of starfield, radial layout */
+  #graph{position:fixed;top:calc(var(--nav) + env(safe-area-inset-top));left:0;width:100%;height:calc(100% - var(--nav) - env(safe-area-inset-top));z-index:1;touch-action:manipulation;
+    background:transparent}
+  .legend{position:fixed;z-index:3;left:24px;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;gap:16px;
+    font:500 12.5px var(--mono);color:var(--muted);padding:10px 14px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+  .gtitle{position:fixed;z-index:3;left:24px;top:calc(92px + env(safe-area-inset-top));pointer-events:none}
+  .gtitle h1{margin:0;font:800 clamp(30px,5vw,52px)/1.05 var(--head);font-stretch:112%;letter-spacing:-1px}
+  .gtitle h1 em{font-style:normal;color:var(--accent)}
+  .gtitle p{margin:0;font-family:var(--mono);font-size:13px!important;color:var(--muted);font-size:15px}
 
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
+  /* Drawer: right side on desktop, bottom sheet on phones */
+  .drawer{position:fixed;z-index:9;top:calc(var(--nav) + env(safe-area-inset-top));right:0;bottom:0;width:min(420px,100%);
+    padding:28px 26px;background:var(--bg-2);border-left:1px solid var(--line);overflow-y:auto;
+    transform:translateX(100%);transition:transform .25s ease}
+  .drawer.open{transform:none}
+  .drawer h3{margin:0 0 6px;font:800 26px/1.1 var(--head);font-stretch:112%}
+  .drawer p{color:#e5e7eb}
+  .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
 
-/* Graphics view, dark mode (used automatically on dark devices) */
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0f1a26;--ink:#e6eef3;--mute:#93a4b3;--edge:#4d6376;--panel:#172635;--line:#2a3d4f;--c-me:#e6eef3}
-}
+  /* List view */
+  #list{position:fixed;inset:calc(var(--nav) + env(safe-area-inset-top)) 0 0 0;z-index:2;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;
+    padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  .hero{padding:48px 24px 36px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(26,23,28,.78),rgba(19,17,21,.25))}
+  .in{max-width:1180px;margin:0 auto}
+  .hero h2{margin:0;font:800 clamp(36px,6vw,60px)/1.02 var(--head);font-stretch:112%;letter-spacing:-1.2px}
+  .hero h2 em{font-style:normal;color:var(--accent)}
+  .hero p{max-width:620px;margin:14px 0 0;font-size:18px;color:#e5e7eb}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+  .stat{padding:16px 18px;border-radius:12px;background:var(--card)}
+  .stat b{display:block;font:800 30px/1 var(--head);font-stretch:112%;color:var(--accent)}
+  .stat span{display:block;margin-top:6px;font-size:13.5px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:36px;padding:36px 24px 0}
+  aside{position:sticky;top:24px;align-self:start}
+  aside h3,.ph h3{margin:0 0 8px;font:700 13px var(--mono);color:var(--muted);letter-spacing:.3px}
+  aside section{padding:18px 0;border-top:1px solid var(--line)}
+  aside section:first-child{border-top:0;padding-top:0}
+  aside ul{margin:0;padding-left:18px}
+  aside li{margin:5px 0;font-size:15px;color:#e5e7eb}
+  aside li::marker{color:var(--accent)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font:500 12.5px var(--mono);padding:4px 9px;border-radius:6px;background:var(--card);color:#eceef2}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .lk{display:inline-flex;align-items:center;min-height:38px;padding:8px 13px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;
+    background:var(--card);border:1px solid var(--line);transition:border-color .15s,background .15s}
+  .lk:hover,.lk:focus-visible{border-color:var(--accent);background:var(--card-hi);outline:none}
+  .lk.solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+  .ph{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .ph h3{font:800 28px var(--head);font-stretch:112%;color:var(--ink);letter-spacing:-.4px;margin:0}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{min-height:38px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;font-size:14px}
+  .chip:hover{color:var(--ink)}
+  .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+  .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .card{display:flex;flex-direction:column;padding:20px;border-radius:12px;background:var(--card);border:1px solid transparent;
+    transition:background .2s,transform .2s,border-color .2s,box-shadow .2s}
+  .card h4,.card .tag,.card .lk{transition:color .2s,background .2s,border-color .2s}
+  /* Each card has its own hover colour (--hc), set by its first category */
+  .card:hover,.card:focus-within{transform:translateY(-3px);
+    background:linear-gradient(160deg,color-mix(in srgb,var(--hc) 16%,var(--card)),var(--card) 70%);
+    border-color:color-mix(in srgb,var(--hc) 60%,transparent);
+    box-shadow:0 18px 40px -22px var(--hc),inset 0 3px 0 var(--hc)}
+  .card:hover h4,.card:focus-within h4{color:var(--hc)}
+  .card:hover .tag,.card:focus-within .tag{background:color-mix(in srgb,var(--hc) 20%,var(--card));color:var(--ink)}
+  .card:hover .lk,.card:focus-within .lk{border-color:color-mix(in srgb,var(--hc) 50%,transparent)}
+  .card .lk:hover{background:var(--hc);color:var(--accent-ink);border-color:var(--hc)}
+  .chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
+  .card .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+  .card h4{margin:0;font:700 19px/1.2 var(--head);font-stretch:112%}
+  .st{flex:none;font:500 11.5px var(--mono);display:inline-flex;align-items:center;gap:6px;color:var(--done)}
+  .st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .st.wip{color:var(--wip)}
+  .card p{margin:10px 0 14px;font-size:15px;color:#d9dce2;flex:1}
+  .card .tags{margin-bottom:14px}
+  .card .links{margin-top:auto}
+  .card[hidden]{display:none}
+  body.listmode #graph,body.listmode .legend,body.listmode .gtitle,body.listmode .drawer{display:none}
+  body.listmode #list{display:block}
 
-/* List view colors (dark starfield) */
-#list{
-  --ink:#eaf1f7;
-  --mute:#a9b8c8;
-  --line:#2e3652;
-  --panel:rgba(12,14,28,.88);
-  --c-skill:#86d6e6;   /* headings and links */
-  --card:rgba(5,6,13,.62); /* dark panel behind text */
-}
-
-/* ==========================================================
-   LAYOUT (rarely needs changing)
-   ========================================================== */
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;overflow:hidden}
-
-header{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px 0;z-index:2;pointer-events:none}
-h1{margin:0;font-size:clamp(26px,5vw,44px);font-weight:600;letter-spacing:-.02em}
-header p{margin:4px 0 0;color:var(--mute);font-size:15px}
-body.lv header h1{color:#eaf1f7}
-body.lv header p,body.lv .legend{color:#a9b8c8}
-
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
-
-/* bottom bar */
-.bar{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:2}
-.bar button,.bar a{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px;text-decoration:none;cursor:pointer}
-.bar button:focus-visible,.bar a:focus-visible,#close:focus-visible{outline:2px solid var(--c-skill);outline-offset:2px}
-.legend{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto;font-size:12px;color:var(--mute)}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-
-/* details panel */
-#panel{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;z-index:3;display:none}
-#panel.on{display:block}
-#panel h2{margin:0 0 2px;font-size:19px}
-#panel .tag{font-size:13px;color:var(--mute);font-family:'IBM Plex Mono',monospace}
-#panel p{margin:10px 0;line-height:1.5;font-size:15px}
-#panel a{color:var(--c-skill);font-size:14px}
-#close{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer}
-
-/* ==========================================================
-   LIST VIEW
-   ========================================================== */
-#list{
-  display:none;position:absolute;inset:0;overflow:auto;z-index:1;
-  padding:calc(env(safe-area-inset-top,0px) + 110px) 20px 90px;
-  background:#05060d url(starx.gif) repeat;   /* starfield image */
-  color:var(--ink);
-}
-#list.on{display:block}
-
-#back{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px;margin-bottom:12px;cursor:pointer}
-
-#list h3{font-size:12px;font-weight:400;font-family:'IBM Plex Mono',monospace;color:var(--c-skill);text-transform:uppercase;letter-spacing:.09em;margin:22px 0 6px}
-#list h3.ph{margin:26px 0 4px}
-
-/* intro card */
-#intro{max-width:640px;margin-bottom:6px;background:var(--card);border-radius:12px;padding:18px 20px}
-#intro h2{font-size:clamp(26px,5vw,36px);margin:0 0 6px;letter-spacing:-.02em}
-#intro p,#intro li{line-height:1.55;font-size:15px;margin:0 0 6px}
-#intro ul{margin:0;padding-left:18px}
-#intro li{padding:3px 0}
-#intro b{color:#fff}
-#intro a{color:var(--c-skill)}
-#intro .chips a{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:4px 8px 0 0;text-decoration:none;background:var(--panel)}
-
-/* project rows */
-#list ul#ul{list-style:none;margin:0;padding:0;max-width:640px}
-#ul li{padding:14px 0;border-bottom:1px solid var(--line);background:var(--card)}
-#ul b{font-size:17px}
-#ul span{display:block;font-size:13px;color:var(--mute);font-family:'IBM Plex Mono',monospace;margin:2px 0 6px}
-#ul p{margin:0;line-height:1.5;font-size:15px}
-#ul a{color:var(--c-skill)}
-
-/* ==========================================================
-   COLOR-CHANGING EFFECTS (green / white / red)
-   Change the three colors here.
-   ========================================================== */
-:root{--neon:#00aa44;--neon-hi:#00cc55;--red:#ce2b37;--flick-mid:#14263a}
-@media (prefers-color-scheme:dark){:root{--flick-mid:#fff}}
-body.lv{--flick-mid:#fff}
-
-/* Name flickers through green, white, red */
-h1{animation:triflicker 3s infinite alternate}
-@keyframes triflicker{
-  0%{color:var(--neon);text-shadow:0 0 10px var(--neon),0 0 20px var(--neon)}
-  40%{color:var(--flick-mid);text-shadow:0 0 10px var(--flick-mid)}
-  70%{color:var(--flick-mid)}
-  100%{color:var(--red);text-shadow:0 0 10px var(--red),0 0 25px var(--red)}}
-
-/* Header picture and hint */
-header{display:flex;align-items:center;gap:14px}
-#avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--neon);animation:triborder 3s infinite alternate}
-@keyframes triborder{
-  0%{border-color:var(--neon);box-shadow:0 0 10px var(--neon)}
-  50%{border-color:var(--flick-mid);box-shadow:0 0 8px var(--flick-mid)}
-  100%{border-color:var(--red);box-shadow:0 0 12px var(--red)}}
-.hint{font-family:'IBM Plex Mono',monospace;font-size:12px}
-body.lv .hint{display:none}
-
-/* List view: moving star overlay */
-#list::before{content:"";position:fixed;width:200%;height:200%;top:-50%;left:-50%;background:radial-gradient(white 1px,transparent 1px);background-size:50px 50px;opacity:.05;animation:stars 60s linear infinite;pointer-events:none}
-@keyframes stars{to{transform:translate(100px,100px)}}
-@keyframes flow{from{background-position:0}to{background-position:300%}}
-
-/* Text links: green neon, slide and growing underline on hover */
-#intro p:not(.chips) a{display:inline-block;position:relative;color:var(--neon);text-decoration:none;transition:.3s}
-#intro p:not(.chips) a:hover{color:#fff;text-shadow:0 0 5px var(--neon-hi),0 0 10px var(--neon-hi),0 0 20px var(--neon);transform:translateX(8px)}
-#intro p:not(.chips) a::after{content:"";position:absolute;left:0;bottom:-3px;width:0;height:2px;background:linear-gradient(90deg,#00aa44,#66ffaa,#00aa44);background-size:300%;transition:width .3s}
-#intro p:not(.chips) a:hover::after{width:100%;animation:flow 3s linear infinite}
-
-/* Buttons: red outline, glow on hover */
-#intro .chips a,#ul a{display:inline-flex;align-items:center;gap:8px;margin:4px 8px 0 0;padding:6px 12px;border:1px solid var(--red);border-radius:5px;color:var(--red);background:transparent;text-decoration:none;transition:.3s}
-#intro .chips a:hover,#ul a:hover{background:var(--red);color:#fff;box-shadow:0 0 10px var(--red),0 0 20px rgba(206,43,55,.6)}
-#intro .chips img{height:20px;width:auto;border-radius:3px}
-
-/* Project cards: white border, red glow and a flowing tricolor edge on hover */
-#ul li{position:relative;display:flex;flex-direction:column;border:2px solid #fff;border-radius:10px;padding:15px;margin-bottom:14px;overflow:hidden;transition:.3s}
-#ul li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#00aa44,#fff,#ce2b37,#00aa44);background-size:300%;opacity:0;transition:.3s}
-#ul li:hover{border-color:var(--red);box-shadow:0 0 10px var(--red),0 0 20px rgba(206,43,55,.5),0 0 5px var(--neon)}
-#ul li:hover::after{opacity:1;animation:flow 3s linear infinite}
-#ul b{color:var(--neon-hi)}
-#ul p{color:#ddd}
-#ul a{align-self:flex-start;margin-top:10px}
-
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
-
-/* Link buttons on cards and in the details panel */
-#ul .row{display:flex;flex-wrap:wrap;margin-top:6px}
-#ul a{margin-top:4px}
-#panel a{margin-right:14px}
-
-/* ==========================================================
-   GRAPHICS VIEW: dark starfield theme (overrides the light colors above)
-   ========================================================== */
-:root{
-  --bg:#05060d;
-  --ink:#eaf1f7;
-  --mute:#a9b8c8;
-  --edge:#5f7790;
-  --panel:rgba(12,14,28,.88);
-  --line:#2e3652;
-  --c-me:#eaf1f7;
-  --c-skill:#4fc3d6;
-  --c-done:#34b36b;
-  --c-prog:#f0b04e;
-  --c-contact:#e0644f;
-  --flick-mid:#ffffff;
-}
-body{background:#05060d url(starx.gif) repeat}
-
-/* List view: hide the 3D legend and the duplicate bottom-bar links (only "View as 3D" stays) */
-body.lv .legend,body.lv .bar a{display:none}
+  @media (max-width:900px){
+    .grid{grid-template-columns:minmax(0,1fr)}
+    aside{position:static}
+    .projects{grid-template-columns:minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:600px){
+    nav{padding-left:14px;padding-right:10px;gap:10px}
+    .who span{display:none}
+    .who{flex:1 1 auto}.tabs{flex:none}
+    .avatar{width:44px;height:44px}
+    .who b{font-size:20px;font-stretch:100%}
+    .tab{padding:8px 10px;font-size:14px}
+    .tab.hide-sm{display:none}
+    .hero{padding:32px 16px 26px}
+    .grid{padding:28px 16px 0}
+    .legend{left:12px;right:12px;justify-content:center}
+    .gtitle{left:16px}
+    .drawer{top:auto;width:100%;max-height:72vh;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;
+      transform:translateY(100%);padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.who b{animation:none;color:var(--ink)}}
